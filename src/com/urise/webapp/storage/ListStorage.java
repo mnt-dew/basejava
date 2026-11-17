@@ -3,6 +3,7 @@ package com.urise.webapp.storage;
 import com.urise.webapp.model.Resume;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -26,12 +27,9 @@ public class ListStorage extends AbstractStorage {
 
     @Override
     protected int indexOfUuid(String uuid) {
-        ListIterator<Resume> storageIterator = storage.listIterator();
-        while (storageIterator.hasNext()) {
-            Resume re = storageIterator.next();
-            int index = storageIterator.previousIndex();
-            if (re.getUuid().equals(uuid)) {
-                return index;
+        for(int i = 0; i < storage.size(); i++) {
+            if(storage.get(i).getUuid().equals(uuid)) {
+                return i;
             }
         }
         return -1;
