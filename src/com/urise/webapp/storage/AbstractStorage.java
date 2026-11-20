@@ -9,7 +9,7 @@ public abstract class AbstractStorage implements Storage {
     public void update(Resume resume) {
         String uuid = resume.getUuid();
         Object key = getKey(uuid);
-        if (!keyExistInStorage(key, uuid)) {
+        if (!keyExistInStorage(key)) {
             throw new NotExistStorageException(uuid);
         }
         updateResumeInStorage(resume, key);
@@ -20,7 +20,7 @@ public abstract class AbstractStorage implements Storage {
         String uuid = resume.getUuid();
 
         Object key = getKey(uuid);
-        if (keyExistInStorage(key, uuid)) {
+        if (keyExistInStorage(key)) {
             throw new ExistStorageException(uuid);
         }
 
@@ -30,7 +30,7 @@ public abstract class AbstractStorage implements Storage {
     @Override
     public Resume get(String uuid) {
         Object key = getKey(uuid);
-        if (!keyExistInStorage(key, uuid)) {
+        if (!keyExistInStorage(key)) {
             throw new NotExistStorageException(uuid);
         }
         return getResumeFromStorage(key);
@@ -40,14 +40,14 @@ public abstract class AbstractStorage implements Storage {
     public void delete(String uuid) {
         Object key = getKey(uuid);
 
-        if (!keyExistInStorage(key, uuid)) {
+        if (!keyExistInStorage(key)) {
             throw new NotExistStorageException(uuid);
         }
 
         deleteResumeFromStorage(key);
     }
 
-    protected abstract boolean keyExistInStorage(Object key, String uuid);
+    protected abstract boolean keyExistInStorage(Object key);
 
     protected abstract Object getKey(String uuid);
 
