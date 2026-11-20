@@ -7,6 +7,8 @@ import com.urise.webapp.storage.Storage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public abstract class AbstractStorageTest {
@@ -102,6 +104,8 @@ public abstract class AbstractStorageTest {
     public void getAllTest() {
         Resume[] expected = {resume1, resume2, resume3};
         Resume[] actual = storage.getAll();
+        assertEquals(expected.length, actual.length);
+        Arrays.sort(actual);
         assertArrayEquals(expected, actual);
     }
 }

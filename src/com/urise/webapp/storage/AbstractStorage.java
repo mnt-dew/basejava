@@ -7,52 +7,55 @@ import com.urise.webapp.model.Resume;
 public abstract class AbstractStorage implements Storage {
     @Override
     public void update(Resume resume) {
-        int idx = getIndexOfResume(resume.getUuid());
-        updateResumeInStorage(resume, idx);
+        String uuid = resume.getUuid();
+        Object key = getKey(uuid);
+        if (!keyExistInStorage(key, uuid)) {
+            throw new NotExistStorageException(uuid);
+        }
+        updateResumeInStorage(resume, key);
     }
 
     @Override
     public void save(Resume resume) {
         String uuid = resume.getUuid();
 
-        int idx = indexOfUuid(uuid);
-
-        if (idx >= 0) {
+        Object key = getKey(uuid);
+        if (keyExistInStorage(key, uuid)) {
             throw new ExistStorageException(uuid);
         }
 
-        saveResumeInStorage(resume, idx);
+        saveResumeInStorage(resume, key);
     }
 
     @Override
     public Resume get(String uuid) {
-        int idx = getIndexOfResume(uuid);
-        return getResumeByIndex(idx);
+        Object key = getKey(uuid);
+        if (!keyExistInStorage(key, uuid)) {
+            throw new NotExistStorageException(uuid);
+        }
+        return getResumeFromStorage(key);
     }
 
     @Override
     public void delete(String uuid) {
-        int idx = getIndexOfResume(uuid);
-        deleteResumeFromStorage(idx);
-    }
+        Object key = getKey(uuid);
 
-    private int getIndexOfResume(String uuid) {
-        int idx = indexOfUuid(uuid);
-
-        if (idx < 0) {
+        if (!keyExistInStorage(key, uuid)) {
             throw new NotExistStorageException(uuid);
         }
 
-        return idx;
+        deleteResumeFromStorage(key);
     }
 
-    protected abstract int indexOfUuid(String uuid);
+    protected abstract boolean keyExistInStorage(Object key, String uuid);
 
-    protected abstract void updateResumeInStorage(Resume resume, int idx);
+    protected abstract Object getKey(String uuid);
 
-    protected abstract void saveResumeInStorage(Resume resume, int idx);
+    protected abstract void updateResumeInStorage(Resume resume, Object key);
 
-    protected abstract Resume getResumeByIndex(int idx);
+    protected abstract void saveResumeInStorage(Resume resume, Object key);
 
-    protected abstract void deleteResumeFromStorage(int idx);
+    protected abstract Resume getResumeFromStorage(Object key);
+
+    protected abstract void deleteResumeFromStorage(Object key);
 }

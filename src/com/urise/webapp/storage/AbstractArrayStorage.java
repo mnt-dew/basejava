@@ -1,5 +1,7 @@
 package com.urise.webapp.storage;
 
+import com.urise.webapp.exception.ExistStorageException;
+import com.urise.webapp.exception.NotExistStorageException;
 import com.urise.webapp.exception.StorageException;
 import com.urise.webapp.model.Resume;
 
@@ -35,12 +37,19 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, int idx) {
-        storage[idx] = resume;
+    protected void updateResumeInStorage(Resume resume, Object key) {
+        int index = (Integer) key;
+        storage[index] = resume;
     }
 
     @Override
-    protected Resume getResumeByIndex(int idx) {
-        return storage[idx];
+    protected Resume getResumeFromStorage(Object key) {
+        int index = (Integer) key;
+        return storage[index];
+    }
+
+    @Override
+    protected boolean keyExistInStorage(Object key, String uuid) {
+        return (Integer) key >= 0;
     }
 }

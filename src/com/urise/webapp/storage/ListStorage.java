@@ -1,11 +1,11 @@
 package com.urise.webapp.storage;
 
+import com.urise.webapp.exception.ExistStorageException;
+import com.urise.webapp.exception.NotExistStorageException;
 import com.urise.webapp.model.Resume;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
 
 public class ListStorage extends AbstractStorage {
     private final List<Resume> storage = new ArrayList<>();
@@ -26,32 +26,38 @@ public class ListStorage extends AbstractStorage {
     }
 
     @Override
-    protected int indexOfUuid(String uuid) {
-        for(int i = 0; i < storage.size(); i++) {
-            if(storage.get(i).getUuid().equals(uuid)) {
+    protected Object getKey(String uuid) {
+        for (int i = 0; i < storage.size(); i++) {
+            if (storage.get(i).getUuid().equals(uuid)) {
                 return i;
             }
         }
-        return -1;
+        return null;
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, int idx) {
-        storage.set(idx, resume);
+    protected void updateResumeInStorage(Resume resume, Object key) {
+        storage.set((Integer) key, resume);
     }
 
     @Override
-    protected void saveResumeInStorage(Resume resume, int idx) {
+    protected void saveResumeInStorage(Resume resume, Object key) {
         storage.add(resume);
     }
 
     @Override
-    protected Resume getResumeByIndex(int idx) {
-        return storage.get(idx);
+    protected Resume getResumeFromStorage(Object key) {
+        return storage.get((Integer) key);
     }
 
     @Override
-    protected void deleteResumeFromStorage(int idx) {
-        storage.remove(idx);
+    protected void deleteResumeFromStorage(Object key) {
+        int index = (Integer) key;
+        storage.remove(index);
+    }
+
+    @Override
+    protected boolean keyExistInStorage(Object key, String uuid) {
+        return key != null;
     }
 }
