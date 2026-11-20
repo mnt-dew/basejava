@@ -7,49 +7,51 @@ import com.urise.webapp.model.Resume;
 public abstract class AbstractStorage implements Storage {
     @Override
     public void update(Resume resume) {
-        String uuid = resume.getUuid();
-        Object key = getKey(uuid);
-        if (!keyExistInStorage(key)) {
-            throw new NotExistStorageException(uuid);
-        }
+        Object key = getExistingKey(resume.getUuid());
         updateResumeInStorage(resume, key);
     }
 
     @Override
     public void save(Resume resume) {
-        String uuid = resume.getUuid();
-
-        Object key = getKey(uuid);
-        if (keyExistInStorage(key)) {
-            throw new ExistStorageException(uuid);
-        }
-
+        Object key = getNotExistingKey(resume.getUuid());
         saveResumeInStorage(resume, key);
     }
 
     @Override
     public Resume get(String uuid) {
-        Object key = getKey(uuid);
-        if (!keyExistInStorage(key)) {
-            throw new NotExistStorageException(uuid);
-        }
+        Object key = getExistingKey(uuid);
         return getResumeFromStorage(key);
     }
 
     @Override
     public void delete(String uuid) {
-        Object key = getKey(uuid);
-
-        if (!keyExistInStorage(key)) {
-            throw new NotExistStorageException(uuid);
-        }
-
+        Object key = getExistingKey(uuid);
         deleteResumeFromStorage(key);
     }
 
-    protected abstract boolean keyExistInStorage(Object key);
+    protected Object getExistingKey(String uuid) {
+        Object key = getSearchKey(uuid);
 
-    protected abstract Object getKey(String uuid);
+        if (!isKeyExist(key)) {
+            throw new NotExistStorageException(uuid);
+        }
+
+        return key;
+    }
+
+    protected Object getNotExistingKey(String uuid) {
+        Object key = getSearchKey(uuid);
+
+        if (isKeyExist(key)) {
+            throw new ExistStorageException(uuid);
+        }
+
+        return key;
+    }
+
+    protected abstract Object getSearchKey(String uuid);
+
+    protected abstract boolean isKeyExist(Object key);
 
     protected abstract void updateResumeInStorage(Resume resume, Object key);
 

@@ -7,7 +7,7 @@ import com.urise.webapp.model.Resume;
  */
 public class ArrayStorage extends AbstractArrayStorage {
     @Override
-    protected Object getKey(String uuid) {
+    protected Object getSearchKey(String uuid) {
         for (int idx = 0; idx < size; idx++) {
             if (storage[idx].getUuid().equals(uuid)) {
                 return idx;
