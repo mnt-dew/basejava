@@ -52,7 +52,7 @@ public class MapStorage extends AbstractStorage {
     }
 
     @Override
-    protected boolean isKeyExist(Object key) {
+    protected boolean isExistKey(Object key) {
         return key != null;
     }
 }

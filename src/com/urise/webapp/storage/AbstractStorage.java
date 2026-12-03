@@ -32,7 +32,7 @@ public abstract class AbstractStorage implements Storage {
     protected Object getExistingKey(String uuid) {
         Object key = getSearchKey(uuid);
 
-        if (!isKeyExist(key)) {
+        if (!isExistKey(key)) {
             throw new NotExistStorageException(uuid);
         }
 
@@ -42,7 +42,7 @@ public abstract class AbstractStorage implements Storage {
     protected Object getNotExistingKey(String uuid) {
         Object key = getSearchKey(uuid);
 
-        if (isKeyExist(key)) {
+        if (isExistKey(key)) {
             throw new ExistStorageException(uuid);
         }
 
@@ -51,7 +51,7 @@ public abstract class AbstractStorage implements Storage {
 
     protected abstract Object getSearchKey(String uuid);
 
-    protected abstract boolean isKeyExist(Object key);
+    protected abstract boolean isExistKey(Object key);
 
     protected abstract void updateResumeInStorage(Resume resume, Object key);
 
