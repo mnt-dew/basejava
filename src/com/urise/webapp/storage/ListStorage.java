@@ -55,7 +55,7 @@ public class ListStorage extends AbstractStorage {
     }
 
     @Override
-    protected boolean isExistKey(Object key) {
-        return key != null;
+    protected boolean isExistKey(Object searchKey) {
+        return searchKey != null;
     }
 }

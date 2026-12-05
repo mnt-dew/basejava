@@ -47,7 +47,7 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected boolean isExistKey(Object key) {
-        return (Integer) key >= 0;
+    protected boolean isExistKey(Object searchKey) {
+        return (Integer) searchKey >= 0;
     }
 }

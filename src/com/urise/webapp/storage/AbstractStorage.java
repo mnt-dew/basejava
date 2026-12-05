@@ -7,51 +7,51 @@ import com.urise.webapp.model.Resume;
 public abstract class AbstractStorage implements Storage {
     @Override
     public void update(Resume resume) {
-        Object key = getExistingKey(resume.getUuid());
-        updateResumeInStorage(resume, key);
+        Object searchKey = getExistingKey(resume.getUuid());
+        updateResumeInStorage(resume, searchKey);
     }
 
     @Override
     public void save(Resume resume) {
-        Object key = getNotExistingKey(resume.getUuid());
-        saveResumeInStorage(resume, key);
+        Object searchKey = getNotExistingKey(resume.getUuid());
+        saveResumeInStorage(resume, searchKey);
     }
 
     @Override
     public Resume get(String uuid) {
-        Object key = getExistingKey(uuid);
-        return getResumeFromStorage(key);
+        Object searchKey = getExistingKey(uuid);
+        return getResumeFromStorage(searchKey);
     }
 
     @Override
     public void delete(String uuid) {
-        Object key = getExistingKey(uuid);
-        deleteResumeFromStorage(key);
+        Object searchKey = getExistingKey(uuid);
+        deleteResumeFromStorage(searchKey);
     }
 
     protected Object getExistingKey(String uuid) {
-        Object key = getSearchKey(uuid);
+        Object searchKey = getSearchKey(uuid);
 
-        if (!isExistKey(key)) {
+        if (!isExistKey(searchKey)) {
             throw new NotExistStorageException(uuid);
         }
 
-        return key;
+        return searchKey;
     }
 
     protected Object getNotExistingKey(String uuid) {
-        Object key = getSearchKey(uuid);
+        Object searchKey = getSearchKey(uuid);
 
-        if (isExistKey(key)) {
+        if (isExistKey(searchKey)) {
             throw new ExistStorageException(uuid);
         }
 
-        return key;
+        return searchKey;
     }
 
     protected abstract Object getSearchKey(String uuid);
 
-    protected abstract boolean isExistKey(Object key);
+    protected abstract boolean isExistKey(Object searchKey);
 
     protected abstract void updateResumeInStorage(Resume resume, Object key);
 
