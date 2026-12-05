@@ -22,6 +22,7 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
             throw new StorageException("Хранилище переполнено!", resume.getUuid());
         }
         super.save(resume);
+        size++;
     }
 
     @Override

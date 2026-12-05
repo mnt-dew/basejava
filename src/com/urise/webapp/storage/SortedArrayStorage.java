@@ -17,7 +17,6 @@ public class SortedArrayStorage extends AbstractArrayStorage {
         int insertIndex = -(index) - 1;
         System.arraycopy(storage, insertIndex, storage, insertIndex + 1, size - insertIndex);
         storage[insertIndex] = resume;
-        size++;
     }
 
     @Override

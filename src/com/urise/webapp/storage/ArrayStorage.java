@@ -18,7 +18,7 @@ public class ArrayStorage extends AbstractArrayStorage {
 
     @Override
     protected void saveResumeInStorage(Resume resume, Object key) {
-        storage[size++] = resume;
+        storage[size] = resume;
     }
 
     @Override
