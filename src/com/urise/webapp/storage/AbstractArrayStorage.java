@@ -35,6 +35,11 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
+    protected boolean isExistKey(Object searchKey) {
+        return (Integer) searchKey >= 0;
+    }
+
+    @Override
     protected void updateResumeInStorage(Resume resume, Object key) {
         int index = (Integer) key;
         storage[index] = resume;
@@ -47,7 +52,12 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected boolean isExistKey(Object searchKey) {
-        return (Integer) searchKey >= 0;
+    protected void deleteResumeFromStorage(Object key) {
+        int index = (Integer) key;
+        deleteResumeByIndex(storage, index);
+        storage[size - 1] = null;
+        size--;
     }
+
+    abstract protected void deleteResumeByIndex(Resume[] storage, int index);
 }

@@ -22,10 +22,7 @@ public class ArrayStorage extends AbstractArrayStorage {
     }
 
     @Override
-    protected void deleteResumeFromStorage(Object key) {
-        int index = (Integer) key;
+    protected void deleteResumeByIndex(Resume[] storage, int index) {
         storage[index] = storage[size - 1];
-        storage[size - 1] = null;
-        size--;
     }
 }
