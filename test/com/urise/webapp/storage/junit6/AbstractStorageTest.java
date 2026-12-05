@@ -104,7 +104,6 @@ public abstract class AbstractStorageTest {
     public void getAllTest() {
         Resume[] expected = {resume1, resume2, resume3};
         Resume[] actual = storage.getAll();
-        assertEquals(expected.length, actual.length);
         Arrays.sort(actual);
         assertArrayEquals(expected, actual);
     }
