@@ -7,18 +7,25 @@ import com.urise.webapp.model.Resume;
 import com.urise.webapp.storage.Storage;
 import org.junit.*;
 
+import java.util.List;
+
 import static com.urise.webapp.storage.AbstractArrayStorage.STORAGE_LIMIT;
 import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public abstract class AbstractArrayStorageTest {
-    private final Storage storage;
+    protected final Storage storage;
     private static final String UUID_1 = "uuid1";
     private static final String UUID_2 = "uuid2";
     private static final String UUID_3 = "uuid3";
     private static final String UUID_4 = "uuid4";
-    private static final Resume RESUME_1 = new Resume(UUID_1);
-    private static final Resume RESUME_2 = new Resume(UUID_2);
-    private static final Resume RESUME_3 = new Resume(UUID_3);
+    private static final String FULLNAME_1 = "John Stal";
+    private static final String FULLNAME_2 = "John Stal";
+    private static final String FULLNAME_3 = "Goer Dosen";
+    private static final String FULLNAME_4 = "Lui Gohn";
+    private static final Resume RESUME_1 = new Resume(UUID_1, FULLNAME_1);
+    private static final Resume RESUME_2 = new Resume(UUID_2, FULLNAME_2);
+    private static final Resume RESUME_3 = new Resume(UUID_3, FULLNAME_3);
 
     protected AbstractArrayStorageTest(Storage storage) {
         this.storage = storage;
@@ -36,7 +43,7 @@ public abstract class AbstractArrayStorageTest {
     public void clearTest() {
         storage.clear();
         assertEquals(0, storage.size());
-        assertEquals(0, storage.getAll().length);
+        assertEquals(0, storage.getAllSorted().size());
     }
 
     @Test
@@ -113,8 +120,8 @@ public abstract class AbstractArrayStorageTest {
 
     @Test
     public void getAllTest() {
-        Resume[] expected = {RESUME_1, RESUME_2, RESUME_3};
-        Resume[] actual = storage.getAll();
-        assertArrayEquals(expected, actual);
+        List<Resume> expected = List.of(RESUME_1, RESUME_2, RESUME_3);
+        List<Resume> actual = storage.getAllSorted();
+        assertEquals(expected, actual);
     }
 }

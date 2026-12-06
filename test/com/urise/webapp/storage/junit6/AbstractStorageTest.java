@@ -7,7 +7,7 @@ import com.urise.webapp.storage.Storage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,9 +17,13 @@ public abstract class AbstractStorageTest {
     private static final String UUID_2 = "uuid2";
     private static final String UUID_3 = "uuid3";
     private static final String UUID_4 = "uuid4";
-    private static final Resume resume1 = new Resume(UUID_1);
-    private static final Resume resume2 = new Resume(UUID_2);
-    private static final Resume resume3 = new Resume(UUID_3);
+    private static final String FULLNAME_1 = "John Stal";
+    private static final String FULLNAME_2 = "John Stal";
+    private static final String FULLNAME_3 = "Goer Dosen";
+    private static final String FULLNAME_4 = "Lui Gohn";
+    private static final Resume resume1 = new Resume(UUID_1, FULLNAME_1);
+    private static final Resume resume2 = new Resume(UUID_2, FULLNAME_2);
+    private static final Resume resume3 = new Resume(UUID_3, FULLNAME_3);
 
     protected AbstractStorageTest(Storage storage) {
         this.storage = storage;
@@ -37,12 +41,12 @@ public abstract class AbstractStorageTest {
     public void clearTest() {
         storage.clear();
         assertEquals(0, storage.size());
-        assertEquals(0, storage.getAll().length);
+        assertEquals(0, storage.getAllSorted().size());
     }
 
     @Test
     public void updateTest() {
-        Resume updatedResume = new Resume(UUID_1);
+        Resume updatedResume = new Resume(UUID_1, FULLNAME_1);
         storage.update(updatedResume);
         assertSame(updatedResume, storage.get(UUID_1));
         assertEquals(3, storage.size());
@@ -50,7 +54,7 @@ public abstract class AbstractStorageTest {
 
     @Test
     public void updateNotExistResumeTest() {
-        Resume updatedResume = new Resume(UUID_4);
+        Resume updatedResume = new Resume(UUID_4, FULLNAME_4);
         assertThrows(NotExistStorageException.class, () -> {
             storage.update(updatedResume);
         });
@@ -58,7 +62,7 @@ public abstract class AbstractStorageTest {
 
     @Test
     public void saveTest() {
-        Resume newResumeForSave = new Resume(UUID_4);
+        Resume newResumeForSave = new Resume(UUID_4, FULLNAME_4);
         storage.save(newResumeForSave);
         assertEquals(4, storage.size());
         assertEquals(newResumeForSave, storage.get(UUID_4));
@@ -102,9 +106,8 @@ public abstract class AbstractStorageTest {
 
     @Test
     public void getAllTest() {
-        Resume[] expected = {resume1, resume2, resume3};
-        Resume[] actual = storage.getAll();
-        Arrays.sort(actual);
-        assertArrayEquals(expected, actual);
+        List<Resume> expected = List.of(resume3, resume1, resume2);
+        List<Resume> actual = storage.getAllSorted();
+        assertEquals(expected, actual);
     }
 }

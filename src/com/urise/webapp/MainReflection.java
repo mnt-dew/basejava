@@ -12,7 +12,7 @@ public class MainReflection {
     }
 
     public static void main(String[] args) throws IllegalAccessException, NoSuchMethodException, InvocationTargetException {
-        Resume resume = new Resume();
+        Resume resume = new Resume("Steve Hok");
         callToStringMethodFromObject(resume);
     }
 }

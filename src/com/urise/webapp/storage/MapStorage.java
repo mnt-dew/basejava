@@ -2,11 +2,17 @@ package com.urise.webapp.storage;
 
 import com.urise.webapp.model.Resume;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class MapStorage extends AbstractStorage {
     private final Map<String, Resume> storage = new HashMap<>();
+
+    private static final Comparator<Resume> STORAGE_COMPARATOR = (o1, o2) -> {
+        if (Objects.equals(o1.getFullName(), o2.getFullName())) {
+            return o1.getUuid().compareTo(o2.getUuid());
+        }
+        return o1.getFullName().compareTo(o2.getFullName());
+    };
 
     @Override
     public void clear() {
@@ -14,8 +20,10 @@ public class MapStorage extends AbstractStorage {
     }
 
     @Override
-    public Resume[] getAll() {
-        return storage.values().toArray(new Resume[0]);
+    public List<Resume> getAllSorted() {
+        List<Resume> storageList = Arrays.asList(storage.values().toArray(new Resume[0]));
+        storageList.sort(STORAGE_COMPARATOR);
+        return storageList;
     }
 
     @Override
