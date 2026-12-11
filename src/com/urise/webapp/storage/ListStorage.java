@@ -2,28 +2,15 @@ package com.urise.webapp.storage;
 
 import com.urise.webapp.model.Resume;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ListStorage extends AbstractStorage {
     private final List<Resume> storage = new ArrayList<>();
 
-    private static final Comparator<Resume> STORAGE_COMPARATOR = (o1, o2) -> {
-        if (Objects.equals(o1.getFullName(), o2.getFullName())) {
-            return o1.getUuid().compareTo(o2.getUuid());
-        }
-        return o1.getFullName().compareTo(o2.getFullName());
-    };
-
     @Override
     public void clear() {
         storage.clear();
-    }
-
-    @Override
-    public List<Resume> getAllSorted() {
-        List<Resume> sortedStorage = storage;
-        sortedStorage.sort(STORAGE_COMPARATOR);
-        return sortedStorage;
     }
 
     @Override
@@ -65,5 +52,10 @@ public class ListStorage extends AbstractStorage {
     @Override
     protected boolean isExistKey(Object searchKey) {
         return searchKey != null;
+    }
+
+    @Override
+    protected List<Resume> getStorageList() {
+        return new ArrayList<>(storage);
     }
 }
