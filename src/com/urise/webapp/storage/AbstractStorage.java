@@ -6,15 +6,9 @@ import com.urise.webapp.model.Resume;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 
 public abstract class AbstractStorage implements Storage {
-    private static final Comparator<Resume> STORAGE_COMPARATOR = (o1, o2) -> {
-        if (Objects.equals(o1.getFullName(), o2.getFullName())) {
-            return o1.getUuid().compareTo(o2.getUuid());
-        }
-        return o1.getFullName().compareTo(o2.getFullName());
-    };
+    private static final Comparator<Resume> STORAGE_COMPARATOR = Comparator.comparing((Resume r) -> r.getFullName()).thenComparing(r -> r.getUuid());
 
     @Override
     public void update(Resume resume) {
