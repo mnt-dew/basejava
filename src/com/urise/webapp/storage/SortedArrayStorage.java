@@ -9,7 +9,7 @@ public class SortedArrayStorage extends AbstractArrayStorage {
     private static final Comparator<Resume> RESUME_COMPARATOR = (o1, o2) -> o1.getUuid().compareTo(o2.getUuid());
 
     @Override
-    protected Object getSearchKey(String uuid) {
+    protected Object findSearchKey(String uuid) {
         Resume searchKey = new Resume(uuid, "Search Resume");
         return Arrays.binarySearch(storage, 0, size, searchKey, RESUME_COMPARATOR);
     }
@@ -23,7 +23,7 @@ public class SortedArrayStorage extends AbstractArrayStorage {
     }
 
     @Override
-    protected void deleteResumeByIndex(Resume[] storage, int index) {
-        System.arraycopy(storage, index + 1, storage, index, size - (index + 1));
+    protected void deleteResumeByIndex(int key) {
+        System.arraycopy(storage, key + 1, storage, key, size - (key + 1));
     }
 }

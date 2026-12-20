@@ -21,7 +21,7 @@ public class MapUuidStorage extends AbstractStorage {
     }
 
     @Override
-    protected Object getSearchKey(String uuid) {
+    protected Object findSearchKey(String uuid) {
         if (storage.containsKey(uuid)) {
             return uuid;
         }

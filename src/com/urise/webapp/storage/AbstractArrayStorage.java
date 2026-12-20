@@ -37,26 +37,26 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, Object key) {
-        int index = (Integer) key;
+    protected void updateResumeInStorage(Resume resume, Object searchKey) {
+        int index = (Integer) searchKey;
         storage[index] = resume;
     }
 
     @Override
-    protected Resume getResumeFromStorage(Object key) {
-        int index = (Integer) key;
+    protected Resume getResumeFromStorage(Object searchKey) {
+        int index = (Integer) searchKey;
         return storage[index];
     }
 
     @Override
-    protected void deleteResumeFromStorage(Object key) {
-        int index = (Integer) key;
-        deleteResumeByIndex(storage, index);
+    protected void deleteResumeFromStorage(Object searchKey) {
+        int index = (Integer) searchKey;
+        deleteResumeByIndex(index);
         storage[size - 1] = null;
         size--;
     }
 
-    abstract protected void deleteResumeByIndex(Resume[] storage, int index);
+    abstract protected void deleteResumeByIndex(int key);
 
     @Override
     protected List<Resume> getStorageList() {

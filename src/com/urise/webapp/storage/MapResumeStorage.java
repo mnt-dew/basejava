@@ -21,7 +21,7 @@ public class MapResumeStorage extends AbstractStorage {
     }
 
     @Override
-    protected Object getSearchKey(String uuid) {
+    protected Object findSearchKey(String uuid) {
         return storage.get(uuid);
     }
 
