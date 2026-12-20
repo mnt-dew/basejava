@@ -23,7 +23,7 @@ public class SortedArrayStorage extends AbstractArrayStorage {
     }
 
     @Override
-    protected void deleteResumeByIndex(int key) {
-        System.arraycopy(storage, key + 1, storage, key, size - (key + 1));
+    protected void deleteResumeByKey(Object key) {
+        System.arraycopy(storage, (Integer) key + 1, storage, (Integer) key, size - ((Integer) key + 1));
     }
 }

@@ -50,13 +50,12 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
 
     @Override
     protected void deleteResumeFromStorage(Object searchKey) {
-        int index = (Integer) searchKey;
-        deleteResumeByIndex(index);
+        deleteResumeByKey(searchKey);
         storage[size - 1] = null;
         size--;
     }
 
-    abstract protected void deleteResumeByIndex(int key);
+    abstract protected void deleteResumeByKey(Object key);
 
     @Override
     protected List<Resume> getStorageList() {
