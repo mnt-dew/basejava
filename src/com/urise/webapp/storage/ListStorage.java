@@ -5,7 +5,7 @@ import com.urise.webapp.model.Resume;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListStorage extends AbstractStorage {
+public class ListStorage extends AbstractStorage<Integer> {
     private final List<Resume> storage = new ArrayList<>();
 
     @Override
@@ -19,7 +19,7 @@ public class ListStorage extends AbstractStorage {
     }
 
     @Override
-    protected Object findSearchKey(String uuid) {
+    protected Integer findSearchKey(String uuid) {
         for (int i = 0; i < storage.size(); i++) {
             if (storage.get(i).getUuid().equals(uuid)) {
                 return i;
@@ -29,28 +29,27 @@ public class ListStorage extends AbstractStorage {
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, Object key) {
-        storage.set((Integer) key, resume);
+    protected void updateResumeInStorage(Resume resume, Integer key) {
+        storage.set(key, resume);
     }
 
     @Override
-    protected void saveResumeInStorage(Resume resume, Object key) {
+    protected void saveResumeInStorage(Resume resume, Integer key) {
         storage.add(resume);
     }
 
     @Override
-    protected Resume getResumeFromStorage(Object key) {
-        return storage.get((Integer) key);
+    protected Resume getResumeFromStorage(Integer key) {
+        return storage.get(key);
     }
 
     @Override
-    protected void deleteResumeFromStorage(Object key) {
-        int index = (Integer) key;
-        storage.remove(index);
+    protected void deleteResumeFromStorage(Integer key) {
+        storage.remove(key.intValue());
     }
 
     @Override
-    protected boolean isExistKey(Object searchKey) {
+    protected boolean isExistKey(Integer searchKey) {
         return searchKey != null;
     }
 

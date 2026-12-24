@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MapResumeStorage extends AbstractStorage {
+public class MapResumeStorage extends AbstractStorage<Resume> {
     private final Map<String, Resume> storage = new HashMap<>();
 
     @Override
@@ -21,32 +21,32 @@ public class MapResumeStorage extends AbstractStorage {
     }
 
     @Override
-    protected Object findSearchKey(String uuid) {
+    protected Resume findSearchKey(String uuid) {
         return storage.get(uuid);
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, Object key) {
+    protected void updateResumeInStorage(Resume resume, Resume key) {
         storage.put(resume.getUuid(), resume);
     }
 
     @Override
-    protected void saveResumeInStorage(Resume resume, Object key) {
+    protected void saveResumeInStorage(Resume resume, Resume key) {
         storage.put(resume.getUuid(), resume);
     }
 
     @Override
-    protected Resume getResumeFromStorage(Object key) {
-        return (Resume) key;
+    protected Resume getResumeFromStorage(Resume key) {
+        return key;
     }
 
     @Override
-    protected void deleteResumeFromStorage(Object key) {
-        storage.remove(((Resume) key).getUuid());
+    protected void deleteResumeFromStorage(Resume key) {
+        storage.remove((key).getUuid());
     }
 
     @Override
-    protected boolean isExistKey(Object searchKey) {
+    protected boolean isExistKey(Resume searchKey) {
         return searchKey != null;
     }
 

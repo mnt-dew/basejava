@@ -7,7 +7,7 @@ import com.urise.webapp.model.Resume;
  */
 public class ArrayStorage extends AbstractArrayStorage {
     @Override
-    protected Object findSearchKey(String uuid) {
+    protected Integer findSearchKey(String uuid) {
         for (int key = 0; key < size; key++) {
             if (storage[key].getUuid().equals(uuid)) {
                 return key;
@@ -17,12 +17,12 @@ public class ArrayStorage extends AbstractArrayStorage {
     }
 
     @Override
-    protected void saveResumeInStorage(Resume resume, Object searchKey) {
+    protected void saveResumeInStorage(Resume resume, Integer searchKey) {
         storage[size] = resume;
     }
 
     @Override
-    protected void deleteResumeByKey(Object key) {
-        storage[(Integer) key] = storage[size - 1];
+    protected void deleteResumeByKey(Integer key) {
+        storage[key] = storage[size - 1];
     }
 }

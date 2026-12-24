@@ -6,7 +6,7 @@ import com.urise.webapp.model.Resume;
 import java.util.Arrays;
 import java.util.List;
 
-public abstract class AbstractArrayStorage extends AbstractStorage {
+public abstract class AbstractArrayStorage extends AbstractStorage<Integer> {
     public static final int STORAGE_LIMIT = 10000;
     protected final Resume[] storage = new Resume[STORAGE_LIMIT];
     protected int size = 0;
@@ -32,30 +32,30 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected boolean isExistKey(Object searchKey) {
-        return (Integer) searchKey >= 0;
+    protected boolean isExistKey(Integer searchKey) {
+        return searchKey >= 0;
     }
 
     @Override
-    protected void updateResumeInStorage(Resume resume, Object searchKey) {
+    protected void updateResumeInStorage(Resume resume, Integer searchKey) {
         int index = (Integer) searchKey;
         storage[index] = resume;
     }
 
     @Override
-    protected Resume getResumeFromStorage(Object searchKey) {
+    protected Resume getResumeFromStorage(Integer searchKey) {
         int index = (Integer) searchKey;
         return storage[index];
     }
 
     @Override
-    protected void deleteResumeFromStorage(Object searchKey) {
+    protected void deleteResumeFromStorage(Integer searchKey) {
         deleteResumeByKey(searchKey);
         storage[size - 1] = null;
         size--;
     }
 
-    abstract protected void deleteResumeByKey(Object key);
+    abstract protected void deleteResumeByKey(Integer key);
 
     @Override
     protected List<Resume> getStorageList() {

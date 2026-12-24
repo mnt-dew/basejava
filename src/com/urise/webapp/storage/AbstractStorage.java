@@ -7,35 +7,35 @@ import com.urise.webapp.model.Resume;
 import java.util.Comparator;
 import java.util.List;
 
-public abstract class AbstractStorage implements Storage {
+public abstract class AbstractStorage<SK> implements Storage {
     private static final Comparator<Resume> STORAGE_COMPARATOR = Comparator.comparing((Resume r) -> r.getFullName()).thenComparing(r -> r.getUuid());
 
     @Override
     public void update(Resume resume) {
-        Object searchKey = getExistingSearchKey(resume.getUuid());
+        SK searchKey = getExistingSearchKey(resume.getUuid());
         updateResumeInStorage(resume, searchKey);
     }
 
     @Override
     public void save(Resume resume) {
-        Object searchKey = getNotExistingSearchKey(resume.getUuid());
+        SK searchKey = getNotExistingSearchKey(resume.getUuid());
         saveResumeInStorage(resume, searchKey);
     }
 
     @Override
     public Resume get(String uuid) {
-        Object searchKey = getExistingSearchKey(uuid);
+        SK searchKey = getExistingSearchKey(uuid);
         return getResumeFromStorage(searchKey);
     }
 
     @Override
     public void delete(String uuid) {
-        Object searchKey = getExistingSearchKey(uuid);
+        SK searchKey = getExistingSearchKey(uuid);
         deleteResumeFromStorage(searchKey);
     }
 
-    protected Object getExistingSearchKey(String uuid) {
-        Object searchKey = findSearchKey(uuid);
+    protected SK getExistingSearchKey(String uuid) {
+        SK searchKey = findSearchKey(uuid);
 
         if (!isExistKey(searchKey)) {
             throw new NotExistStorageException(uuid);
@@ -44,8 +44,8 @@ public abstract class AbstractStorage implements Storage {
         return searchKey;
     }
 
-    protected Object getNotExistingSearchKey(String uuid) {
-        Object searchKey = findSearchKey(uuid);
+    protected SK getNotExistingSearchKey(String uuid) {
+        SK searchKey = findSearchKey(uuid);
 
         if (isExistKey(searchKey)) {
             throw new ExistStorageException(uuid);
@@ -61,17 +61,17 @@ public abstract class AbstractStorage implements Storage {
         return storageList;
     }
 
-    protected abstract Object findSearchKey(String uuid);
+    protected abstract SK findSearchKey(String uuid);
 
-    protected abstract boolean isExistKey(Object searchKey);
+    protected abstract boolean isExistKey(SK searchKey);
 
-    protected abstract void updateResumeInStorage(Resume resume, Object searchKey);
+    protected abstract void updateResumeInStorage(Resume resume, SK searchKey);
 
-    protected abstract void saveResumeInStorage(Resume resume, Object searchKey);
+    protected abstract void saveResumeInStorage(Resume resume, SK searchKey);
 
-    protected abstract Resume getResumeFromStorage(Object searchKey);
+    protected abstract Resume getResumeFromStorage(SK searchKey);
 
-    protected abstract void deleteResumeFromStorage(Object searchKey);
+    protected abstract void deleteResumeFromStorage(SK searchKey);
 
     protected abstract List<Resume> getStorageList();
 }
